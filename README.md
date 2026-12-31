@@ -34,6 +34,15 @@ The app is not signed with a paid developer certificate, so your computer will w
 
 Click the rat to skip the animation, or untick **Animate the rat** to turn it off. For a big folder, each trip the rat makes stands for several files.
 
+## Rules of use
+
+The app shows these the first time you open it, and you must agree before you can use it. You can read them again with the **Rules of use** button.
+
+- Only sort files that belong to you or that you have permission to manage.
+- Do not use it on a work, school or shared computer unless the owner allows it.
+- Check the preview before you tidy, and keep a backup of important files.
+- You are responsible for how you use this app. It comes with no warranty.
+
 ## Run from source
 
 You need Python 3.10 or later with Tk. There is nothing else to install.
@@ -51,8 +60,8 @@ To change which file types go where, edit `CATEGORIES` in `organizer.py`.
 Push a version tag. GitHub builds all four downloads and publishes them:
 
 ```
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 ## License

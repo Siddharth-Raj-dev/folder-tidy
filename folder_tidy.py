@@ -12,7 +12,14 @@ from tkinter import filedialog, messagebox, ttk
 import organizer
 from rat import ASSETS, Stage
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
+
+RULES = (
+    "Only sort files that belong to you or that you have permission to manage.",
+    "Do not use it on a work, school or shared computer unless the owner allows it.",
+    "Check the preview before you tidy, and keep a backup of important files.",
+    "You are responsible for how you use this app. It comes with no warranty.",
+)
 
 
 def count(n: int) -> str:
@@ -25,6 +32,51 @@ def readable_size(size: float) -> str:
             return f"{size:.0f} {unit}"
         size /= 1024
     return f"{size:.1f} GB"
+
+
+def screen_scale(root: tk.Tk) -> int:
+    return 2 if root.winfo_fpixels("1i") >= 144 else 1  # 2 on high resolution screens
+
+
+def agreement_file() -> Path:
+    # Change the number if RULES changes in a way people need to agree to again.
+    return organizer.data_dir() / "agreed-1"
+
+
+class Notice(ttk.Frame):
+    """Shown until the person agrees to RULES."""
+
+    def __init__(self, root: tk.Tk, on_agree):
+        super().__init__(root, padding=24)
+        self.on_agree = on_agree
+        self.agreed = tk.BooleanVar(value=False)
+        scale = screen_scale(root)
+        root.title("Folder Tidy")
+        self.pack(fill="both", expand=True)
+        ttk.Label(self, text="Before you start", font=("TkDefaultFont", 16, "bold")).pack(anchor="w")
+        for rule in RULES:
+            ttk.Label(self, text=f"•  {rule}", wraplength=480 * scale).pack(anchor="w", pady=(12, 0))
+        ttk.Checkbutton(
+            self, text="I understand and agree", variable=self.agreed, command=self.update_button
+        ).pack(anchor="w", pady=20)
+        buttons = ttk.Frame(self)
+        buttons.pack(fill="x")
+        self.start_button = ttk.Button(buttons, text="Continue", command=self.agree)
+        self.start_button.pack(side="right")
+        ttk.Button(buttons, text="Quit", command=root.destroy).pack(side="right", padx=8)
+        self.update_button()
+
+    def update_button(self) -> None:
+        self.start_button.state(["!disabled" if self.agreed.get() else "disabled"])
+
+    def agree(self) -> None:
+        try:
+            agreement_file().parent.mkdir(parents=True, exist_ok=True)
+            agreement_file().touch()
+        except OSError:
+            pass  # cannot be remembered, so it will be asked again next time
+        self.destroy()
+        self.on_agree()
 
 
 class App(ttk.Frame):
@@ -41,7 +93,7 @@ class App(ttk.Frame):
 
         root.title("Folder Tidy")
         root.iconphoto(True, tk.PhotoImage(master=root, file=ASSETS / "icon.png"))
-        scale = 2 if root.winfo_fpixels("1i") >= 144 else 1  # high resolution screens
+        scale = screen_scale(root)
         root.geometry(f"{820 * scale}x{680 * scale}")
         root.minsize(720 * scale, 520 * scale)
         self.pack(fill="both", expand=True)
@@ -68,6 +120,7 @@ class App(ttk.Frame):
         ttk.Checkbutton(
             options, text="Animate the rat", variable=self.animate, command=self.toggle_animation
         ).pack(side="right")
+        ttk.Button(options, text="Rules of use", command=self.show_rules).pack(side="right", padx=12)
 
         middle = ttk.Frame(self)
         middle.grid(row=2, sticky="nsew")
@@ -95,6 +148,9 @@ class App(ttk.Frame):
         self.tidy_button = ttk.Button(bottom, text="Tidy up", command=self.tidy)
         self.tidy_button.grid(row=0, column=2)
         self.update_buttons()
+
+    def show_rules(self) -> None:
+        messagebox.showinfo("Rules of use", "\n\n".join(RULES))
 
     def choose(self) -> None:
         downloads = Path.home() / "Downloads"
@@ -216,9 +272,13 @@ def main() -> None:
     root = tk.Tk()
     if sys.platform.startswith("linux"):
         ttk.Style().theme_use("clam")
-    App(root)
     if "--smoke-test" in sys.argv:  # used by the build to check that the app starts
+        App(root)
         root.after(500, root.destroy)
+    elif agreement_file().exists():
+        App(root)
+    else:
+        Notice(root, on_agree=lambda: App(root))
     root.mainloop()
 
 
