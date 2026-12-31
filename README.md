@@ -57,7 +57,7 @@ To change which file types go where, edit `CATEGORIES` in `organizer.py`.
 
 ## Publish a release
 
-Push a version tag. GitHub builds all four downloads and publishes them:
+Create a release on GitHub with a new version tag, or push a tag yourself. GitHub builds all four downloads and adds them to the release:
 
 ```
 git tag v1.1.0
