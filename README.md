@@ -67,3 +67,9 @@ git push origin v1.1.0
 ## License
 
 [MIT](LICENSE)
+
+## 🧀 Buy the rat some cheese
+
+Folder Tidy is free. If the janitor rat cleaned up your mess, you can pay him in cheese!
+
+### [🧀 Buy the rat some cheese](https://github.com/sponsors/Siddharth-Raj-dev)
