@@ -12,14 +12,14 @@ Get the file for your computer from the [latest release](../../releases/latest):
 
 | Computer | File |
 | --- | --- |
-| Windows | `Folder-Tidy-Windows.exe` |
+| Windows | `Folder-Tidy-Windows.zip` |
 | Mac with Apple silicon (M1 or later) | `Folder-Tidy-Mac-Apple-Silicon.zip` |
 | Mac with Intel | `Folder-Tidy-Mac-Intel.zip` |
 | Linux | `Folder-Tidy-Linux.tar.gz` |
 
 The app is not signed with a paid developer certificate, so your computer will warn you the first time you open it:
 
-- **Windows:** choose **More info**, then **Run anyway**.
+- **Windows:** right-click the zip and choose **Extract All**, then open **Folder Tidy**. If you see a warning, choose **More info**, then **Run anyway**.
 - **Mac:** try to open the app once, then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
 
 ## What it does

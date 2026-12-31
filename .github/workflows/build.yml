@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: windows-latest, file: Folder-Tidy-Windows.exe }
+          - { os: windows-latest, file: Folder-Tidy-Windows.zip }
           - { os: macos-latest, file: Folder-Tidy-Mac-Apple-Silicon.zip }
           - { os: macos-15-intel, file: Folder-Tidy-Mac-Intel.zip }
           # An older Linux, so the app also runs on older systems.
@@ -41,7 +41,7 @@ jobs:
           case "$RUNNER_OS" in
             Windows)
               "dist/Folder Tidy.exe" --smoke-test
-              cp "dist/Folder Tidy.exe" "out/$FILE" ;;
+              python -m zipfile -c "out/$FILE" "dist/Folder Tidy.exe" ;;
             macOS)
               "dist/Folder Tidy.app/Contents/MacOS/Folder Tidy" --smoke-test
               ditto -c -k --keepParent "dist/Folder Tidy.app" "out/$FILE" ;;
